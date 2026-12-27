@@ -1,4 +1,5 @@
 import { available, burnedChance, onList } from "./series.js";
+import { buildSheet } from "./sheet.js";
 {
   const D = window.PREP, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -158,6 +159,27 @@ import { available, burnedChance, onList } from "./series.js";
       <p class="note">This checks whether the list matches what players went on to play. It can't show that rehearsing them wins games, and it can't see scrims or solo queue.</p>`;
   }
 
+  function fillSheet() {
+    const s = buildSheet({ series: current, team: D.team, before, gone: goneSet(), picked });
+    const record = r => r.officials ? `${r.wins} of ${r.officials} won` : "never in officials";
+    const people = rows => rows.map(p => `<tr><th scope="row"><strong>${esc(name(p.player))}</strong><br>${esc(p.role)}</th><td>${p.usual.map(u =>
+      `${esc(u.champion)} ${Math.round(u.chance * 100)}%${u.isGone ? " (gone)" : ""}`).join("; ")}</td><td>${p.rehearse.map(r =>
+      `${esc(r.champion)} — ${esc(record(r))}`).join("<br>")}</td></tr>`).join("");
+    const opponents = rows => rows.map(p => `<tr><th scope="row"><strong>${esc(name(p.player))}</strong><br>${esc(p.role)}</th><td>${p.fallback.map(r =>
+      `${esc(r.champion)} — ${esc(record(r))}`).join("<br>")}</td></tr>`).join("");
+    const bans = s.bans.length
+      ? `<ul>${s.bans.map(b => `<li>${esc(b.champion)}, ${esc(b.count)} of ${esc(s.banGames)} games</li>`).join("")}</ul>`
+      : `<p>${s.date ? "No ban data for this past series." : "No ban tendencies available."}</p>`;
+    $("sheet").innerHTML = `<h1>Sixth Pick: ${esc(name(s.team))} against ${esc(name(s.opponent))}</h1>
+      <p class="sheet-sub">before game ${esc(s.before)}${s.date ? ` · ${esc(when(s.date))}` : ""}</p>
+      ${s.gone.length ? `<p class="sheet-gone"><strong>Champions already gone:</strong> ${s.gone.map(esc).join(", ")}</p>` : ""}
+      <h2>Our players</h2><table><thead><tr><th>Player / role</th><th>Usual five, chance gone</th><th>Rehearse</th></tr></thead><tbody>${people(s.ours)}</tbody></table>
+      <h2>Their players</h2><table><thead><tr><th>Player / role</th><th>Fallbacks</th></tr></thead><tbody>${opponents(s.theirs)}</tbody></table>
+      <h2>Bans</h2>${bans}
+      <h2 class="sheet-notes-title">Notes</h2><ol class="sheet-notes"><li></li><li></li><li></li><li></li></ol>
+      <p class="sheet-credit">Match records through ${esc(when(D.through))} from <a href="https://lol.fandom.com">Leaguepedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; ${esc(D.games.toLocaleString("en-US"))} games since January 2024. Officials are counted from then. ${esc(name(D.team))}'s lineup is from its last official game, ${esc(when(D.lineup_from))}. Not endorsed by Cloud9 or Riot Games.</p>`;
+  }
+
   $("f").addEventListener("submit", e => e.preventDefault());
   $("series").addEventListener("change", draw);
   $("before").addEventListener("click", e => { if (e.target.dataset.b) { before = e.target.dataset.b; draw(); } });
@@ -197,6 +219,8 @@ import { available, burnedChance, onList } from "./series.js";
     try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Copy blocked"; }
     setTimeout(() => $("copy").textContent = "Copy this list", 1500);
   });
+  $("print").addEventListener("click", () => { fillSheet(); window.print(); });
+  window.addEventListener("beforeprint", fillSheet);
   $("credit").innerHTML = `Match records through ${when(D.through)} from <a href="https://lol.fandom.com">Leaguepedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, ${D.games.toLocaleString("en-US")} games since January 2024. Officials are counted from then. ${esc(D.team)}'s lineup is from its last official game, ${when(D.lineup_from)}. Not endorsed by Cloud9 or Riot Games.`;
   proof(); draw();
 }

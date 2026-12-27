@@ -1,0 +1,102 @@
+Authenticated successfully
+● Found "tests/accept/**" 
+tests/accept/live.test.mjs
+tests/accept/opponent.test.mjs
+tests/accept/print.test.mjs
+● Found "web/**" 
+web/app.js
+web/data.js
+web/index.html
+web/series.js
+● Opened file
+prompts/3-print-sheet.md
+The print-sheet requirements were opened and reviewed, including the requested sheet data, print behavior, layout, and completion checks.
+● Opened file
+web/series.js
+The existing series helpers were opened for review; no changes were made.
+● Opened file
+web/index.html
+The existing page structure was opened for review before implementing the requested prep sheet.
+● Opened file
+tests/accept/print.test.mjs
+The acceptance test for the print sheet was opened; it checks the sheet builder, page contents, and print behavior.
+● Opened file
+web/app.js [1 - 111]
+The existing app implementation was opened for review before building the print sheet.
+● Found "Leaguepedia|credit|addEventListener|before|copy" in web
+web/app.js [8—12]
+web/app.js [59—63]
+web/app.js [66—70]
+web/app.js [83—87]
+web/app.js [145—149]
+...
+7 files more
+● Opened file
+web/data.js
+The data file was opened, but its single-line contents were too large to display in full.
+● Opened file
+web/app.js [89 - 203]
+The app script was opened to check event wiring and attribution text; no changes were made.
+! Running: node --test tests/accept/print.test.mjs
+● node --test tests/accept/print.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 71.82544
+● Edited files
+Created web/sheet.js
+Updated web/app.js
+Updated web/index.html
+Added a printable coach sheet with player picks, opponent fallbacks, ban data, notes, and source credits. The print button and `beforeprint` event now populate the sheet, with a print-specific layout.
+! Running: node --check web/app.js && node --check web/sheet.js
+! Running: node --test tests/accept/*.test.mjs
+● Opened file
+web/index.html
+The HTML file was opened for inspection; no validation or test results were reported.
+● Opened file
+web/app.js [142 - 227]
+The application file was opened for inspection; no validation or test results were reported.
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 113.493117
+All 21 acceptance tests passed with no failures.
+● node --check web/app.js && node --check web/sheet.js
+Syntax checks for both JavaScript files completed successfully.
+● Edited files
+Updated web/app.js
+Updated web/index.html
+The print sheet now uses the site’s existing font family, and the no-ban message varies based on whether a date is available. The changes were applied successfully.
+! Running: node --test tests/accept/*.test.mjs
+! Running: git diff --check
+! Running: git status --short
+! Running: node --check web/app.js && node --check web/sheet.js
+● git diff --check
+The diff check completed successfully with no issues reported.
+● git status --short
+| M web/app.js
+| M web/index.html
+| ?? web/sheet.js
+The working tree contains changes to two existing files and one untracked file.
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 146.030851
+All 21 tests passed with no failures.
+● node --check web/app.js && node --check web/sheet.js
+Syntax checks for both JavaScript files completed successfully.
+● TASK RESULT
+Implemented the one-page printable coach sheet and its pure data builder.
+### Changes
+- `web/sheet.js` — builds the copy-safe sheet data, filtering gone picks and honoring ranked ticks.
+- `web/app.js` — renders the sheet and invokes printing from the button and `beforeprint`.
+- `web/index.html` — adds the button, screen-hidden sheet section, and print-only layout.
+### Verification
+- `node --test tests/accept/*.test.mjs` — 21 tests passed.
+- `node --check web/app.js`, `node --check web/sheet.js`, and `git diff --check` passed.
+# FILES
+Created web/sheet.js
+Updated web/app.js
+Updated web/index.html

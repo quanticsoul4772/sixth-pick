@@ -31,17 +31,42 @@ h3{font-size:14px;margin:14px 0 4px;font-weight:700}
 .r{width:100%;display:block;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;background:none;font-weight:400;line-height:1.3}.r strong{font-size:18px;display:block}.r small{font-size:13px;color:var(--soft)}
 .r.hit strong::after{content:" played";font-size:13px;font-weight:600;color:var(--ok);margin-left:6px}.r[aria-pressed=true]{background:none;color:inherit}.r[aria-pressed=true] strong{color:var(--ok)}.r[aria-pressed=true] strong::before{content:"✓ "}
 section{margin-top:36px}section h2{font-size:28px;margin-bottom:10px}
+#sheet{display:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}.two ol{margin:0;padding-left:22px}.two li{padding:3px 0}.two h3{font-size:16px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}td.new{font-weight:700}td.new.hit{color:var(--ok)}td.new.miss{color:var(--hot)}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:0}dt{font-size:40px;font-weight:800;font-stretch:80%;line-height:1}dd{margin:4px 0 0;color:var(--soft);font-size:15px}
 footer{color:var(--soft);font-size:14px}a{color:inherit}.note{max-width:70ch;color:var(--soft)}
 @media(max-width:1000px){#board{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
+@media print{
+@page{size:portrait;margin:.3in}
+body{margin:0;background:#fff;color:#000;font:10px/1.2 Archivo,"Arial Narrow",Arial,sans-serif}
+body>:not(#sheet){display:none!important}
+#sheet{display:block!important;position:static;width:100%;margin:0;padding:0;color:#000;background:#fff;font:10px/1.2 Archivo,"Arial Narrow",Arial,sans-serif}
+#sheet h1{font-size:18px;line-height:1.1;margin:0 0 3px}
+#sheet h2{font-size:12px;line-height:1.1;margin:5px 0 2px}
+#sheet p{margin:2px 0}
+#sheet .sheet-sub{font-size:10px}
+#sheet table{width:100%;font-size:10px;line-height:1.15;border-collapse:collapse;table-layout:fixed}
+#sheet th,#sheet td{padding:2px 4px 2px 0;border-bottom:1px solid #777;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+#sheet thead th{border-bottom:1px solid #000}
+#sheet th:first-child{width:17%}
+#sheet td:nth-child(2){width:43%}
+#sheet td:nth-child(3){width:40%}
+#sheet tr{break-inside:avoid}
+#sheet ul{margin:2px 0;padding-left:16px;columns:2}
+#sheet li{break-inside:avoid}
+#sheet .sheet-notes-title{margin-top:5px}
+#sheet .sheet-notes{list-style:none;padding:0;margin:0}
+#sheet .sheet-notes li{height:17px;border-bottom:1px solid #777}
+#sheet .sheet-credit{margin-top:5px;font-size:10px;line-height:1.15}
+#sheet a{color:#000;text-decoration:none}
+}
 </style></head><body>
 <header><h1>Sixth Pick</h1><p><span>What each player should rehearse before a Fearless series, once their usual picks are gone.</span></p>
 <form id="f"><label>Prepare for<select id="series"></select></label>
 <fieldset><legend>Usual picks gone before</legend><div id="before"><button type="button" data-b="3">Game 3</button><button type="button" data-b="4">Game 4</button><button type="button" data-b="5">Game 5</button></div></fieldset>
 <fieldset><legend>Show players of</legend><div id="side"></div></fieldset>
-<button type="button" id="copy">Copy this list</button></form>
+<button type="button" id="copy">Copy this list</button><button type="button" id="print">Print one page</button></form>
 <section id="live"><h2>Champions picked so far</h2>
 <form id="pickf" autocomplete="off"><div id="livenext"><label for="pick">Add a champion as it is picked</label>
 <div class="row"><input id="pick" type="search" list="champs" placeholder="Champion name" enterkeyhint="done" autocomplete="off" aria-describedby="pickmsg"><datalist id="champs"></datalist><button type="submit" id="add">Add</button></div>
@@ -51,4 +76,5 @@ footer{color:var(--soft);font-size:14px}a{color:inherit}.note{max-width:70ch;col
 <div class="row" id="liveacts" style="margin-top:10px"><button type="button" id="undo">Undo</button><button type="button" id="newseries">New series</button></div></form></section></header>
 <main><div id="board" aria-live="polite"></div><section id="habits" hidden></section><section id="past" hidden></section><section id="proof"></section></main>
 <footer><p id="credit"></p></footer>
+<section id="sheet" aria-label="Printable coach sheet"></section>
 <script src="data.js"></script><script type="module" src="app.js"></script></body></html>
