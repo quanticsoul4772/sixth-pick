@@ -1,0 +1,11 @@
+data/*
+!data/proof.json
+__pycache__/
+# Hackathon match data from GRID is licensed and must never be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+pi-run/

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sixth Pick</title>
+<meta name="claude:search" content="A prep sheet for League of Legends coaches playing Fearless Draft. Pick an opponent and see, for each of the five players, which usual champions are likely to be gone by games 3 to 5 and which backup champions to rehearse, with the match record behind each one. During a series, add champions as they are picked and the lists update. Switch to the opponent to see their likely fallback champions, most repeated bans and how their picks change by game. Past series show the list next to what was really played. Bright blue board with five player columns.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#19b0ee,#0b3a55);--on:light-dark(#06151d,#eef8fd);--bg:light-dark(#fff,#0c1115);--ink:light-dark(#0c1418,#e9eff2);--soft:light-dark(#54626a,#9fb0b9);--line:light-dark(#d5dcdf,#2a353c);--hot:light-dark(#e2371f,#ff7a5f);--ok:light-dark(#0b6e99,#62ccff);--card:light-dark(#fff,#131b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip}
+header,main,footer{padding:24px max(4vw,16px)}header>*,main>*,footer>*{max-width:1240px;margin-inline:auto}
+header{background:var(--sky);color:var(--on);padding-bottom:120px}main{margin-top:-104px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;font-stretch:80%;margin:0 0 6px}
+header p{margin:0 auto 18px;max-width:1240px;font-size:17px}header p span{display:block;max-width:64ch}
+form{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}label{display:grid;gap:4px;font-weight:600;font-size:14px}
+select,button,input{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--on);background:var(--card);color:var(--ink);border-radius:6px;padding:0 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}button[aria-pressed=true]{background:var(--on);color:var(--sky)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;padding:0;margin-bottom:4px}fieldset div{display:flex}
+fieldset button{border-radius:0;margin-left:-2px}fieldset button:first-child{border-radius:6px 0 0 6px;margin:0}fieldset button:last-child{border-radius:0 6px 6px 0}
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+h2{margin:0;font-size:23px;line-height:1.1;font-stretch:85%;font-weight:750;overflow-wrap:anywhere}article>p{margin:2px 0 12px;font-size:14px;color:var(--soft)}
+h3{font-size:14px;margin:14px 0 4px;font-weight:700}
+#live{margin:18px auto 0;max-width:1240px}#pickf{display:block}#live h2{font-size:18px;margin:0 0 6px}
+#live label{margin-bottom:6px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#pick{flex:1 1 200px;min-width:0}#live .msg{margin:6px 0 0;font-size:14px;min-height:1.5em}
+#chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:10px 0 0}
+#chips button{border-radius:999px;font-size:15px;padding:0 10px 0 12px}#chips button b{font-weight:600}#chips button span{margin-left:8px;font-weight:700}
+#chips p{margin:0;font-size:14px;align-self:center}
+.u{display:grid;grid-template-columns:1fr auto;font-size:15px;padding:4px 0;gap:0 6px}.u.out{opacity:.6}.u.out span:first-child{text-decoration:line-through}.u i{grid-column:1/-1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.u i b{display:block;height:100%;background:var(--soft)}.u.hot span{color:var(--hot);font-weight:700}.u.hot i b{background:var(--hot)}
+.r{width:100%;display:block;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;background:none;font-weight:400;line-height:1.3}.r strong{font-size:18px;display:block}.r small{font-size:13px;color:var(--soft)}
+.r.hit strong::after{content:" played";font-size:13px;font-weight:600;color:var(--ok);margin-left:6px}.r[aria-pressed=true]{background:none;color:inherit}.r[aria-pressed=true] strong{color:var(--ok)}.r[aria-pressed=true] strong::before{content:"✓ "}
+section{margin-top:36px}section h2{font-size:28px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 48px}.two ol{margin:0;padding-left:22px}.two li{padding:3px 0}.two h3{font-size:16px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}td.new{font-weight:700}td.new.hit{color:var(--ok)}td.new.miss{color:var(--hot)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:0}dt{font-size:40px;font-weight:800;font-stretch:80%;line-height:1}dd{margin:4px 0 0;color:var(--soft);font-size:15px}
+footer{color:var(--soft);font-size:14px}a{color:inherit}.note{max-width:70ch;color:var(--soft)}
+@media(max-width:1000px){#board{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
+</style></head><body>
+<header><h1>Sixth Pick</h1><p><span>What each player should rehearse before a Fearless series, once their usual picks are gone.</span></p>
+<form id="f"><label>Prepare for<select id="series"></select></label>
+<fieldset><legend>Usual picks gone before</legend><div id="before"><button type="button" data-b="3">Game 3</button><button type="button" data-b="4">Game 4</button><button type="button" data-b="5">Game 5</button></div></fieldset>
+<fieldset><legend>Show players of</legend><div id="side"></div></fieldset>
+<button type="button" id="copy">Copy this list</button></form>
+<section id="live"><h2>Champions picked so far</h2>
+<form id="pickf" autocomplete="off"><div id="livenext"><label for="pick">Add a champion as it is picked</label>
+<div class="row"><input id="pick" type="search" list="champs" placeholder="Champion name" enterkeyhint="done" autocomplete="off" aria-describedby="pickmsg"><datalist id="champs"></datalist><button type="submit" id="add">Add</button></div>
+<p class="msg" id="pickmsg" role="status"></p></div>
+<div id="livepast" hidden><label for="after">Show after game<select id="after"></select></label></div>
+<ul id="chips"></ul>
+<div class="row" id="liveacts" style="margin-top:10px"><button type="button" id="undo">Undo</button><button type="button" id="newseries">New series</button></div></form></section></header>
+<main><div id="board" aria-live="polite"></div><section id="habits" hidden></section><section id="past" hidden></section><section id="proof"></section></main>
+<footer><p id="credit"></p></footer>
+<script src="data.js"></script><script type="module" src="app.js"></script></body></html>

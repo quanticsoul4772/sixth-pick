@@ -1,0 +1,36 @@
+{
+ "test_from": "2026-07-01",
+ "usual": 5,
+ "n": 5,
+ "test": {
+  "off_pool_picks": 2074,
+  "series": 223,
+  "rate": {
+   "model": 0.4961,
+   "role's most picked": 0.46,
+   "player's own next picks": 0.4566
+  },
+  "lead": 0.0362,
+  "lead_95": [
+   0.0147,
+   0.0569
+  ],
+  "versus": "role's most picked"
+ },
+ "outside_usual": 0.6449,
+ "cloud9": {
+  "off_pool_picks": 48,
+  "series": 9,
+  "rate": {
+   "model": 0.5,
+   "role's most picked": 0.4583,
+   "player's own next picks": 0.4167
+  },
+  "lead": 0.0417,
+  "lead_95": [
+   -0.0889,
+   0.1579
+  ],
+  "versus": "role's most picked"
+ }
+}
