@@ -50,6 +50,10 @@ body>:not(#sheet){display:none!important}
 #sheet th,#sheet td{padding:2px 4px 2px 0;border-bottom:1px solid #777;vertical-align:top;text-align:left;overflow-wrap:anywhere}
 #sheet thead th{border-bottom:1px solid #000}
 #sheet .sheet-ours th,#sheet .sheet-ours td{width:20%}
+#sheet .sheet-ours th,#sheet .sheet-ours td{padding-left:9px;padding-right:9px}
+#sheet .sheet-ours th:first-child,#sheet .sheet-ours td:first-child{padding-left:0}
+#sheet .sheet-ours th:last-child,#sheet .sheet-ours td:last-child{padding-right:0}
+#sheet .sheet-ours th:not(:first-child),#sheet .sheet-ours td:not(:first-child){border-left:1px solid #777}
 #sheet th strong{font-size:16px}
 #sheet .sheet-ours th{line-height:1.05}
 #sheet .sheet-theirs th:first-child{width:17%}

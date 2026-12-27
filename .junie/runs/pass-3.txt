@@ -1,0 +1,76 @@
+Authenticated successfully
+● Found "tests/accept/**" 
+tests/accept/live.test.mjs
+tests/accept/opponent.test.mjs
+tests/accept/print.test.mjs
+● Found "web/**" 
+web/app.js
+web/data.js
+web/index.html
+web/series.js
+web/sheet.js
+● Opened file
+prompts/5-print-sheet-fixes.md
+The prompt requests print-sheet fixes limited to two web files, followed by tests and syntax checks, with changed files listed and no commit.
+● Opened file
+tests/accept/print.test.mjs
+The acceptance tests for the print sheet were opened to review the expected checks before making changes.
+● Opened file
+prompts/3-print-sheet.md
+The print-sheet prompt was opened to confirm the requested layout, credit details, implementation scope, and test expectations.
+● Opened file
+web/sheet.js
+The sheet-generation file was opened for inspection.
+● Opened file
+web/app.js [1 - 111]
+The app file was opened for inspection; no changes were made.
+● Opened file
+web/index.html
+The print-related HTML file was opened for inspection. No changes were made.
+● Found "sheet-list-title|sheet-ours|sheet-credit|Leaguepedia|before game|not endorsed|license|licence" in web
+web/app.js [163—171]
+web/app.js [175—179]
+web/app.js [183—187]
+web/app.js [227—231]
+web/index.html [50—56]
+...
+2 files more
+● Opened file
+prompts/5-print-sheet-fixes.md
+The print-sheet fixes were reviewed; they specify clearer spacing between columns, a revised first-list label, and past-series credit limited to matches before the stated date.
+● Opened file
+web/app.js [100 - 220]
+The application code was opened for review.
+● Edited files
+Updated web/app.js
+Updated web/index.html
+The patch was applied to the two permitted files, updating the sheet’s attribution text and lineup label and adding spacing and separators to the table.
+! Running: git diff --check && git diff -- web/app.js web/index.html
+! Running: node --check web/app.js && node --check web/sheet.js
+! Running: node --test tests/accept/*.test.mjs
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 124.989812
+All 21 acceptance tests passed with no failures.
+● node --check web/app.js && node --check web/sheet.js
+Both JavaScript syntax checks completed successfully.
+● git diff --check && git diff -- web/app.js web/index.html
+| diff --git a/web/app.js b/web/app.js
+| ...
+| #sheet .sheet-ours th{line-height:1.05}
+| #sheet .sheet-theirs th:first-child{width:17%}
+The diff check completed successfully with no whitespace errors. The changes to the print table spacing, heading, and date-specific credit text are reflected in the diff.
+● TASK RESULT
+Updated the printed coach sheet to separate its five columns and clarify the usual-picks heading. Past-series sheets now show only the requested attribution, cutoff date, and non-endorsement credit; upcoming-series credit remains unchanged.
+### Changes
+- Added horizontal column spacing and vertical rules in `web/index.html`.
+- Updated the first list label and conditional print credit in `web/app.js`.
+- Changed files: `web/app.js`, `web/index.html`.
+### Verification
+- `node --test tests/accept/*.test.mjs` — 21 tests passed.
+- `node --check web/app.js`, `node --check web/sheet.js`, and `git diff --check` passed.
+# FILES
+Updated web/app.js
+Updated web/index.html

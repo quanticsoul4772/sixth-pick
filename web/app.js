@@ -162,9 +162,12 @@ import { buildSheet } from "./sheet.js";
   function fillSheet() {
     const s = buildSheet({ series: current, team: D.team, before, gone: goneSet(), picked });
     const record = r => r.officials ? `${r.wins} of ${r.officials} won` : "never in officials";
+    const credit = s.date
+      ? `Records from <a href="https://lol.fandom.com">Leaguepedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. This sheet uses only matches played before ${esc(when(s.date))}. Not endorsed by Cloud9 or Riot Games.`
+      : `Match records through ${esc(when(D.through))} from <a href="https://lol.fandom.com">Leaguepedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; ${esc(D.games.toLocaleString("en-US"))} games since January 2024. Officials are counted from then. ${esc(name(D.team))}'s lineup is from its last official game, ${esc(when(D.lineup_from))}. Not endorsed by Cloud9 or Riot Games.`;
     const people = rows => `<table class="sheet-ours"><thead><tr>${rows.map(p =>
       `<th scope="col"><strong>${esc(name(p.player))}</strong><br>${esc(p.role)}</th>`).join("")}</tr></thead><tbody><tr>${rows.map(p =>
-      `<td><strong class="sheet-list-title">Usual five</strong>${p.usual.map(u =>
+      `<td><strong class="sheet-list-title">Usual five, chance gone</strong>${p.usual.map(u =>
         `<div class="sheet-line"><span${u.isGone ? ' class="sheet-gone-champion"' : ""}>${esc(u.champion)}</span><span class="sheet-chance">${u.isGone ? "gone" : esc(pct(u.chance))}</span></div>`).join("")}
       <strong class="sheet-list-title">Rehearse</strong>${p.rehearse.map(r =>
         `<div class="sheet-line">${esc(r.champion)}, ${esc(record(r))}</div>`).join("")}</td>`).join("")}</tr></tbody></table>`;
@@ -182,7 +185,7 @@ import { buildSheet } from "./sheet.js";
         ? `<ul class="sheet-bans">${s.bans.map(b => `<li>${esc(b.champion)}, ${esc(b.count)} of ${esc(s.banGames)} games</li>`).join("")}</ul>`
         : "<p>No ban tendencies available.</p>"}`}
       <div class="sheet-bottom"><h2 class="sheet-notes-title">Notes</h2><ol class="sheet-notes"><li></li><li></li><li></li><li></li></ol>
-      <p class="sheet-credit">Match records through ${esc(when(D.through))} from <a href="https://lol.fandom.com">Leaguepedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; ${esc(D.games.toLocaleString("en-US"))} games since January 2024. Officials are counted from then. ${esc(name(D.team))}'s lineup is from its last official game, ${esc(when(D.lineup_from))}. ${s.date ? `This sheet uses only matches played before ${esc(when(s.date))}. ` : ""}Not endorsed by Cloud9 or Riot Games.</p></div>`;
+      <p class="sheet-credit">${credit}</p></div>`;
   }
 
   $("f").addEventListener("submit", e => e.preventDefault());
