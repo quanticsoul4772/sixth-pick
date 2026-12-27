@@ -1,0 +1,115 @@
+Authenticated successfully
+● Opened file
+prompts/4-print-sheet-feedback.md
+The print-sheet instructions require changes only to the specified web files, followed by tests and syntax checks, with changed files listed and no commit.
+● Searched "**/*sheet*" in tests
+No matches found
+● Opened file
+web/sheet.js
+The sheet-generation file was opened for inspection; no changes were made.
+● Opened file
+prompts/3-print-sheet.md
+The print-sheet requirements were opened for review; no changes were made.
+● Opened file
+web/app.js [1 - 111]
+The current app code was opened for inspection; no changes were made.
+● Opened file
+web/index.html
+The printable coach sheet page was opened for inspection as part of reviewing the current sheet generation and related requirements.
+● Found "**/*.test.mjs" in tests
+tests/accept/live.test.mjs
+tests/accept/opponent.test.mjs
+tests/accept/print.test.mjs
+● Found "sheet|credit|beforeprint|function print|#print" in web/app.js
+web/app.js [1—4]
+web/app.js [14—18]
+web/app.js [20—24]
+web/app.js [59—63]
+web/app.js [63—67]
+...
+13 files more
+● Found "sheet|Print|Notes|Leaguepedia|fallback|bans|gone" in tests
+tests/accept/live.test.mjs [6—20]
+tests/accept/live.test.mjs [24—32]
+tests/accept/opponent.test.mjs [6—30]
+tests/accept/print.test.mjs [1—10]
+tests/accept/print.test.mjs [13—60]
+● Found "Leaguepedia|CC BY|Riot Games|credit" in web/app.js
+web/app.js [178—182]
+web/app.js [222—226]
+● Opened file
+web/app.js [145 - 227]
+The application file was opened, but its contents are not summarized.
+● Opened file
+web/index.html
+The HTML file was opened for inspection; no changes or other outcomes were reported.
+● Opened file
+tests/accept/print.test.mjs
+The acceptance tests for the print sheet were opened to review their existing expectations.
+! Running: node --test tests/accept/*.test.mjs
+! Running: node --input-type=module -e 'import { readFileSync } from "node:fs"; import { buildSheet } from "./web/sheet.js"; const d = JSON.parse(readFileSync("web/data.js", "utf8").trim().replace(/^window\.PREP=/, "").replace(/;$/, "")); const s = d.next[0], p = s.sheet[0], id = s.id || s.opponent, picked = Object.fromEntries(p.rehearse.slice(0, 7).map(r => [[id, p.player, r.champion].join("|"), 1])); console.log("ticked selections returned:", buildSheet({ series: s, team: d.team, before: "5", gone: new Set(), picked }).ours[0].rehearse.length);'
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 151.845868
+All 21 acceptance tests passed with no failures.
+● node --input-type=module -e 'import { readFileSync } from "node:fs"; import { buildSheet } from "./web/sheet.js"; const d = JSON.parse(readFileSync("web/data.js", "utf8").trim().replace(/^window\.PREP=/, "").replace(/;$/, "")); const s = d.next[0], p = s.sheet[0], id = s.id || s.opponent, picked = Object.fromEntries(p.rehearse.slice(0, 7).map(r => [[id, p.player, r.champion].join("|"), 1])); console.log("ticked selections returned:", buildSheet({ series: s, team: d.team, before: "5", gone: new Set(), picked }).ours[0].rehearse.length);'
+| ticked selections returned: 7
+The baseline check confirmed that all seven ticked rehearsal selections are returned.
+● Edited files
+Updated web/sheet.js
+Updated web/app.js
+Updated web/index.html
+The sheet now caps the ranked checked list at five and uses reorganized print tables with larger typography and expandable space for notes. Print content also conditionally shows repeated bans and includes the match-date cutoff when applicable.
+! Running: node --check web/app.js && node --check web/sheet.js
+! Running: node --input-type=module -e 'import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { buildSheet } from "./web/sheet.js"; const d = JSON.parse(readFileSync("web/data.js", "utf8").trim().replace(/^window\.PREP=/, "").replace(/;$/, "")); const s = d.next[0], p = s.sheet[0], id = s.id || s.opponent, picked = Object.fromEntries(p.rehearse.slice(0, 7).map(r => [[id, p.player, r.champion].join("|"), 1])); const result = buildSheet({ series: s, team: d.team, before: "5", gone: new Set(), picked }); assert.equal(result.ours[0].rehearse.length, 5); assert.ok(result.ours.every(player => player.rehearse.length <= 5)); console.log("Maximum ticked picks: 5 per player");'
+! Running: git diff --check
+! Running: node --test tests/accept/*.test.mjs
+● node --input-type=module -e 'import assert from "node:assert/strict"; import { readFileSync } from "node:fs"; import { buildSheet } from "./web/sheet.js"; const d = JSON.parse(readFileSync("web/data.js", "utf8").trim().replace(/^window\.PREP=/, "").replace(/;$/, "")); const s = d.next[0], p = s.sheet[0], id = s.id || s.opponent, picked = Object.fromEntries(p.rehearse.slice(0, 7).map(r => [[id, p.player, r.champion].join("|"), 1])); const result = buildSheet({ series: s, team: d.team, before: "5", gone: new Set(), picked }); assert.equal(result.ours[0].rehearse.length, 5); assert.ok(result.ours.every(player => player.rehearse.length <= 5)); console.log("Maximum ticked picks: 5 per player");'
+| Maximum ticked picks: 5 per player
+A check confirmed that ticked picks are capped at five per player.
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 116.532816
+All 21 acceptance tests passed with no failures.
+● git diff --check
+The changes passed `git diff --check` with no reported issues.
+● node --check web/app.js && node --check web/sheet.js
+Both JavaScript files passed syntax checks with no errors.
+● Edited files
+Updated web/index.html
+Player names in both tables now use a 16px font, while the existing line-height setting remains limited to our-side headers. The file was updated successfully.
+! Running: node --check web/app.js && node --check web/sheet.js
+! Running: git diff --check && git status --short && git diff --stat
+! Running: node --test tests/accept/*.test.mjs
+● node --test tests/accept/*.test.mjs
+| TAP version 13
+| ...
+| # todo 0
+| # duration_ms 112.586262
+All 21 acceptance tests passed with no failures.
+● node --check web/app.js && node --check web/sheet.js
+Syntax checks for both JavaScript files completed successfully.
+● git diff --check && git status --short && git diff --stat
+| M web/app.js
+| ...
+| web/sheet.js   |  2 +-
+| 3 files changed, 39 insertions(+), 27 deletions(-)
+The diff check passed. Three files are modified, with 39 insertions and 27 deletions.
+● TASK RESULT
+Updated the printable coach sheet for clearer table-spanning print use, with the requested team, pick, record, and past-series details.
+### Changes
+- Capped ticked rehearse picks at five per player in `web/sheet.js`.
+- Reworked the sheet tables and credit in `web/app.js`; past sheets omit bans and state their match cutoff.
+- Increased print type sizes and made note rules expand while maintaining a 24px minimum in `web/index.html`.
+- Changed files: `web/app.js`, `web/index.html`, `web/sheet.js`.
+### Verification
+- `node --test tests/accept/*.test.mjs` — 21 tests passed.
+- `node --check web/app.js`, `node --check web/sheet.js`, and `git diff --check` passed; no commit made.
+# FILES
+Updated web/sheet.js
+Updated web/app.js
+Updated web/index.html

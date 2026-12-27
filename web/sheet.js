@@ -6,7 +6,7 @@ export function buildSheet({ series, team, before, gone, picked }) {
   const selected = player => {
     const remaining = available(player);
     const ticked = remaining.filter(r => picked[[id, player.player, r.champion].join("|")]);
-    return (ticked.length ? ticked : remaining.slice(0, 3)).map(r => ({
+    return (ticked.length ? ticked : remaining.slice(0, 3)).slice(0, 5).map(r => ({
       champion: r.champion,
       officials: r.officials,
       wins: r.wins,

@@ -39,26 +39,33 @@ footer{color:var(--soft);font-size:14px}a{color:inherit}.note{max-width:70ch;col
 @media(max-width:1000px){#board{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}
 @media print{
 @page{size:portrait;margin:.3in}
-body{margin:0;background:#fff;color:#000;font:10px/1.2 Archivo,"Arial Narrow",Arial,sans-serif}
+body{margin:0;background:#fff;color:#000;font:13px/1.08 Archivo,"Arial Narrow",Arial,sans-serif}
 body>:not(#sheet){display:none!important}
-#sheet{display:block!important;position:static;width:100%;margin:0;padding:0;color:#000;background:#fff;font:10px/1.2 Archivo,"Arial Narrow",Arial,sans-serif}
-#sheet h1{font-size:18px;line-height:1.1;margin:0 0 3px}
-#sheet h2{font-size:12px;line-height:1.1;margin:5px 0 2px}
+#sheet{display:flex!important;flex-direction:column;position:static;width:100%;min-height:10.4in;margin:0;padding:0;color:#000;background:#fff;font:13px/1.08 Archivo,"Arial Narrow",Arial,sans-serif}
+#sheet h1{font-size:26px;line-height:1.04;margin:0 0 2px}
+#sheet h2{font-size:17px;line-height:1.05;margin:4px 0 2px}
 #sheet p{margin:2px 0}
-#sheet .sheet-sub{font-size:10px}
-#sheet table{width:100%;font-size:10px;line-height:1.15;border-collapse:collapse;table-layout:fixed}
+#sheet .sheet-sub{font-size:13px}
+#sheet table{width:100%;font-size:13px;line-height:1.05;border-collapse:collapse;table-layout:fixed}
 #sheet th,#sheet td{padding:2px 4px 2px 0;border-bottom:1px solid #777;vertical-align:top;text-align:left;overflow-wrap:anywhere}
 #sheet thead th{border-bottom:1px solid #000}
-#sheet th:first-child{width:17%}
-#sheet td:nth-child(2){width:43%}
-#sheet td:nth-child(3){width:40%}
+#sheet .sheet-ours th,#sheet .sheet-ours td{width:20%}
+#sheet th strong{font-size:16px}
+#sheet .sheet-ours th{line-height:1.05}
+#sheet .sheet-theirs th:first-child{width:17%}
+#sheet .sheet-theirs th:not(:first-child){width:27.66%}
 #sheet tr{break-inside:avoid}
-#sheet ul{margin:2px 0;padding-left:16px;columns:2}
+#sheet ul{margin:2px 0;padding-left:18px}
 #sheet li{break-inside:avoid}
+#sheet .sheet-list-title{display:block;margin-top:1px}
+#sheet .sheet-line{display:flex;justify-content:space-between;gap:3px}
+#sheet .sheet-chance{white-space:nowrap;margin-left:auto}
+#sheet .sheet-gone-champion{text-decoration:line-through}
+#sheet .sheet-bottom{display:flex;flex:1;flex-direction:column;min-height:140px}
 #sheet .sheet-notes-title{margin-top:5px}
-#sheet .sheet-notes{list-style:none;padding:0;margin:0}
-#sheet .sheet-notes li{height:17px;border-bottom:1px solid #777}
-#sheet .sheet-credit{margin-top:5px;font-size:10px;line-height:1.15}
+#sheet .sheet-notes{list-style:none;display:grid;grid-template-rows:repeat(4,minmax(24px,1fr));flex:1;padding:0;margin:0}
+#sheet .sheet-notes li{min-height:24px;border-bottom:1px solid #777}
+#sheet .sheet-credit{margin-top:5px;font-size:13px;line-height:1.08}
 #sheet a{color:#000;text-decoration:none}
 }
 </style></head><body>
