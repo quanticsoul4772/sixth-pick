@@ -29,6 +29,10 @@ The score says how often the list matches what players went on to play. It does 
 
 On 223 series from July to November 2026 that the method had not seen, 64% of picks in games 3 to 5 came from outside the player's usual five. The five-champion list contained 50% of those 2,074 picks, against 46% for each simple list. The lead is 3.6 points (95% interval 1.5 to 5.7).
 
+## Built with
+
+Junie, JetBrains' coding agent, built the printed coach sheet. `AI_SHOWCASE.md` says which agent wrote what and how it went.
+
 ## Data
 
 Match records come from [Leaguepedia](https://lol.fandom.com) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `web/data.js` is derived from them and carries the same license. The code is MIT.
